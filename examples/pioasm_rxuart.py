@@ -44,8 +44,8 @@ class RXUART:
         return self.pio.frequency // 8
 
     @baudrate.setter
-    def baudrate(self, frequency):
-        self.pio.frequency = freqency * 8
+    def baudrate(self, baudrate):
+        self.pio.frequency = baudrate * 8
 
     @property
     def in_waiting(self):
@@ -57,4 +57,5 @@ class RXUART:
         return b[:n]
 
     def readinto(self, buf):
-        return self.pio.readinto(n)
+        self.pio.readinto(buf)
+        return len(buf)
